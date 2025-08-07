@@ -1,4 +1,4 @@
-import { createContext, useReducer } from "react";
+import { createContext, useReducer } from 'react';
 
 const CartContext = createContext({
   items: [],
@@ -8,8 +8,7 @@ const CartContext = createContext({
 });
 
 function cartReducer(state, action) {
-  if (action.type === "ADD_ITEM") {
-    // update the state to add a meal item
+  if (action.type === 'ADD_ITEM') {
     const existingCartItemIndex = state.items.findIndex(
       (item) => item.id === action.item.id
     );
@@ -30,12 +29,10 @@ function cartReducer(state, action) {
     return { ...state, items: updatedItems };
   }
 
-  if (action.type === "REMOVE_ITEM") {
-    // remove an item from the state
+  if (action.type === 'REMOVE_ITEM') {
     const existingCartItemIndex = state.items.findIndex(
       (item) => item.id === action.id
     );
-
     const existingCartItem = state.items[existingCartItemIndex];
 
     const updatedItems = [...state.items];
@@ -53,7 +50,7 @@ function cartReducer(state, action) {
     return { ...state, items: updatedItems };
   }
 
-  if (action.type === "CLEAR_CART") {
+  if (action.type === 'CLEAR_CART') {
     return { ...state, items: [] };
   }
 
@@ -64,25 +61,27 @@ export function CartContextProvider({ children }) {
   const [cart, dispatchCartAction] = useReducer(cartReducer, { items: [] });
 
   function addItem(item) {
-    dispatchCartAction({ type: "ADD_ITEM", item });
+    dispatchCartAction({ type: 'ADD_ITEM', item });
   }
 
   function removeItem(id) {
-    dispatchCartAction({ type: "REMOVE_ITEM", id });
+    dispatchCartAction({ type: 'REMOVE_ITEM', id });
   }
 
   function clearCart() {
-    dispatchCartAction({ type: "CLEAR_CART" });
+    dispatchCartAction({ type: 'CLEAR_CART' });
   }
 
   const cartContext = {
     items: cart.items,
     addItem,
     removeItem,
-    clearCart,
+    clearCart
   };
 
-  return <CartContext value={cartContext}>{children}</CartContext>;
+  return (
+    <CartContext.Provider value={cartContext}>{children}</CartContext.Provider>
+  );
 }
 
 export default CartContext;
